@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Você</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #ffb6c1, #ff8fab);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    #hearts {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 16px;
+      margin: 25px 0;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .days {
+      margin-top: 20px;
+      font-size: 18px;
+      opacity: 0.95;
+    }
+
+    .soft {
+      margin-top: 8px;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+
+    .final {
+      margin-top: 25px;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    .reveal-btn {
+      margin-top: 30px;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .reveal-btn:hover {
+      background: #ff2f5b;
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .typing-text {
+      margin-top: 25px;
+      font-size: 18px;
+      min-height: 70px;
+    }
+
+    .fade-text {
+      margin-top: 40px;
+      font-size: 20px;
+      opacity: 0;
+      transition: opacity 3s ease;
+    }
+
+    .fade-text.show {
+      opacity: 1;
+    }
+
+    .letter {
+      margin-top: 25px;
+      font-size: 18px;
+      line-height: 1.6;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 2s ease, max-height 2s ease;
+    }
+
+    .letter.show {
+      opacity: 1;
+      max-height: 500px;
+    }
+
+    input {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 20px;
+      border: none;
+      text-align: center;
+      width: 180px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<canvas id="hearts"></canvas>
+
+<div class="container">
+
+  <h1>Ysis Gloria Luiza da Silva de Pontes</h1>
+  <div class="subtitle">isso é tudo o que eu não sei dizer olhando nos seus olhos</div>
+
+  <img src="foto.jpg" alt="Nós dois">
+
+  <p>
+    Desde que você chegou, a vida não ficou perfeita,
+    mas ficou mais leve.
+    <br><br>
+    Em você eu encontrei calma,
+    mesmo quando tudo em mim é confusão.
+  </p>
+
+  <!-- CONTADOR DESDE 20/06/2025 -->
+  <div class="days" id="timeTogether"></div>
+  <div class="soft">E mesmo assim… ainda parece pouco.</div>
+
+  <div class="final">
+    Se algum dia você esquecer o quanto é amada,
+    lembra que esse lugar existe.
+  </div>
+
+  <!-- BOTÃO PRINCIPAL -->
+  <button class="reveal-btn" onclick="startRomantic()">Clique aqui 🌸</button>
+
+  <!-- TEXTO DIGITADO -->
+  <div class="typing-text" id="typing"></div>
+
+  <!-- SENHA -->
+  <div id="senhaArea" class="hidden">
+    <input type="password" id="senha" placeholder="Só você sabe">
+    <br>
+    <button class="reveal-btn" onclick="verificarSenha()">Desbloquear</button>
+  </div>
+
+  <!-- FINAL 1 -->
+  <div class="letter" id="final1">
+    Se você chegou até aqui,<br>
+    é porque caminhou comigo até o fim.<br><br>
+
+    Não fiz isso pra te impressionar.<br>
+    Fiz porque te escolho.<br><br>
+
+    Não quando é fácil,<br>
+    não só quando é bonito,<br>
+    mas enquanto fizer sentido pra você ficar.
+  </div>
+
+  <!-- FINAL 2 -->
+  <div class="fade-text" id="final2">
+    “Se existir um lugar onde eu pertenço,<br>
+    é onde você está.”
+  </div>
+
+  <!-- FINAL 3 -->
+  <button id="btnCarta" class="reveal-btn hidden" onclick="mostrarCarta()">
+    Leia quando estiver pronta
+  </button>
+
+  <div class="letter" id="final3">
+    Eu não sei como vai ser o futuro,<br>
+    mas sei como quero estar nele.<br><br>
+
+    Quero ser alguém que escuta,<br>
+    que aprende quando erra,<br>
+    e que não foge quando fica difícil.<br><br>
+
+    Se for com você,<br>
+    eu tento.
+  </div>
+
+  <!-- Spotify -->
+  <iframe id="spotify"
+    style="display:none; margin-top:30px;"
+    src="https://open.spotify.com/embed/track/3sBxh59ZK7HcYjczb0uCv5?autoplay=1"
+    width="300"
+    height="80"
+    frameborder="0"
+    allow="autoplay; encrypted-media">
+  </iframe>
+
+</div>
+
+<script>
+  /* ⏳ CONTADOR DESDE 20 DE JUNHO DE 2025 */
+  const startDate = new Date(2025, 5, 20, 0, 0, 0);
+
+  function atualizarTempo() {
+    const agora = new Date();
+    const diff = agora - startDate;
+
+    const segundos = Math.floor(diff / 1000) % 60;
+    const minutos = Math.floor(diff / (1000 * 60)) % 60;
+    const horas = Math.floor(diff / (1000 * 60 * 60)) % 24;
+    const diasTotais = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    document.getElementById("timeTogether").innerHTML =
+      `Desde 20 de junho de 2025,<br>
+      estamos vivendo isso há
+      <strong>${diasTotais}</strong> dias,
+      <strong>${horas}</strong> horas,
+      <strong>${minutos}</strong> minutos
+      e <strong>${segundos}</strong> segundos.`;
+  }
+
+  setInterval(atualizarTempo, 1000);
+  atualizarTempo();
+
+  /* TEXTO DIGITADO + MÚSICA */
+  const texto =
+    "Eu não sei prometer o mundo, mas prometo estar aqui. " +
+    "Nos dias leves, nos dias difíceis, e em todos aqueles em que você achar que está sozinha.";
+
+  let i = 0;
+  function startRomantic() {
+    const el = document.getElementById("typing");
+    const intervalo = setInterval(() => {
+      el.innerHTML += texto.charAt(i);
+      i++;
+      if (i >= texto.length) {
+        clearInterval(intervalo);
+        document.getElementById("senhaArea").classList.remove("hidden");
+      }
+    }, 50);
+
+    const sp = document.getElementById("spotify");
+    sp.style.display = "block";
+    sp.src = sp.src;
+  }
+
+  /* SENHA */
+  function verificarSenha() {
+    if (document.getElementById("senha").value === "Lirio") {
+      document.getElementById("final1").classList.add("show");
+      setTimeout(() => {
+        document.getElementById("final2").classList.add("show");
+      }, 3000);
+      setTimeout(() => {
+        document.getElementById("btnCarta").classList.remove("hidden");
+      }, 6000);
+    } else {
+      alert("Pensa com carinho… 🌸");
+    }
+  }
+
+  function mostrarCarta() {
+    document.getElementById("final3").classList.add("show");
+  }
+</script>
+
+<script>
+  /* CORAÇÕES */
+  const canvas = document.getElementById("hearts");
+  const ctx = canvas.getContext("2d");
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const hearts = Array.from({ length: 25 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 8 + 4,
+    speed: Math.random() * 0.5 + 0.3,
+    opacity: Math.random() * 0.5 + 0.3
+  }));
+
+  function drawHeart(h) {
+    ctx.save();
+    ctx.globalAlpha = h.opacity;
+    ctx.fillStyle = "#ff4d6d";
+    ctx.beginPath();
+    ctx.moveTo(h.x, h.y);
+    ctx.bezierCurveTo(
+      h.x - h.size, h.y - h.size,
+      h.x - h.size * 1.5, h.y + h.size / 2,
+      h.x, h.y + h.size
+    );
+    ctx.bezierCurveTo(
+      h.x + h.size * 1.5, h.y + h.size / 2,
+      h.x + h.size, h.y - h.size,
+      h.x, h.y
+    );
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hearts.forEach(h => {
+      h.y -= h.speed;
+      if (h.y < -20) h.y = canvas.height + 20;
+      drawHeart(h);
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+
+</body>
+</html>
+s
